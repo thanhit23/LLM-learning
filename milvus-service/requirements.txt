@@ -1,0 +1,6 @@
+pymilvus>=2.6,<2.7
+sentence-transformers
+fastapi
+uvicorn
+python-dotenv
+

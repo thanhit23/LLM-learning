@@ -1,0 +1,6 @@
+.env
+.venv/
+volumes/
+__pycache__/
+*.pyc
+.DS_Store
