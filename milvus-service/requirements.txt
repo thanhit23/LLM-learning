@@ -3,4 +3,4 @@ sentence-transformers
 fastapi
 uvicorn
 python-dotenv
-
+langchain-text-splitters
