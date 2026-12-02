@@ -2,10 +2,13 @@
 from uuid import uuid4
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from app.embedding import generate_embedding
+from app.advanced_rag import ask_advanced
+from app.rag import ask
+from app.ingestion import initialize_chunk_collection
 
 from app.database import (
     client,
@@ -19,8 +22,11 @@ from app.database import (
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     initialize_database()
-    yield
-    client.close()
+    initialize_chunk_collection()
+    try:
+        yield
+    finally:
+        client.close()
 
 
 app = FastAPI(
@@ -29,6 +35,38 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+class AdvancedChatRequest(BaseModel):
+
+    query: str = Field(
+        min_length=1,
+        max_length=4000
+    )
+
+    retrieval_top_k: int = Field(
+        default=20,
+        ge=1,
+        le=100
+    )
+
+    final_top_k: int = Field(
+        default=5,
+        ge=1,
+        le=20
+    )
+
+    enable_reranking: bool = True
+
+    enable_rewriting: bool = False
+
+    conversation_history: str = Field(
+        default="",
+        max_length=12000
+    )
+
+class ChatRequest(BaseModel):
+    query: str = Field(min_length=1, max_length=4000)
+    top_k: int = Field(default=5, ge=1, le=20)
+    min_score: float = Field(default=0.3, ge=0, le=1)
 
 class DocumentRequest(BaseModel):
     content: str = Field(min_length=1, max_length=16000)
@@ -40,6 +78,31 @@ class SearchRequest(BaseModel):
     top_k: int = Field(default=5, ge=1, le=100)
     category: str | None = None
 
+@app.post("/chat/advanced")
+def advanced_chat(request: AdvancedChatRequest):
+
+    if request.final_top_k > request.retrieval_top_k:
+        raise HTTPException(
+            status_code=422,
+            detail=(
+                "final_top_k must not exceed "
+                "retrieval_top_k"
+            )
+        )
+
+    return ask_advanced(
+        **request.model_dump()
+    )
+
+@app.post("/chat")
+def chat(request: ChatRequest):
+    response = ask(
+        query=request.query,
+        top_k=request.top_k,
+        min_score=request.min_score
+    )
+
+    return response
 
 @app.get("/health")
 def health():
