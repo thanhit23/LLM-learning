@@ -1,4 +1,5 @@
 pymilvus>=2.6,<2.7
+openai
 sentence-transformers
 fastapi
 uvicorn
