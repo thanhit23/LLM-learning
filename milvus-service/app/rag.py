@@ -102,5 +102,7 @@ def ask(
         (perf_counter() - started_at) * 1000,
         2
       )
-    }
+    },
+    "candidate_documents": documents,
+    "retrieved_documents": documents
   }
