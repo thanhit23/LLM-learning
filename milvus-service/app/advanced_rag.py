@@ -165,5 +165,7 @@ def ask_advanced(
     ),
     "retrieval": retrieval_stats,
     "usage": result["usage"],
-    "latency": latency
+    "latency": latency,
+    "candidate_documents": candidates,
+    "retrieved_documents": documents
   }

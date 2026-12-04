@@ -1,0 +1,65 @@
+[
+  {
+    "id": "Q001",
+    "question": "What are the components of a JWT?",
+    "reference_answer": "A JWT consists of a header, payload and signature.",
+    "relevant_chunk_ids": [1],
+    "answerable": true,
+    "category": "jwt",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Q002",
+    "question": "How can JWT tokens be generated?",
+    "reference_answer": "JWT tokens can be generated using a signing library.",
+    "relevant_chunk_ids": [2],
+    "answerable": true,
+    "category": "jwt",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Q003",
+    "question": "How can I prevent JavaScript from directly reading stored tokens?",
+    "reference_answer": "Use HttpOnly cookies.",
+    "relevant_chunk_ids": [3],
+    "answerable": true,
+    "category": "security",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Q004",
+    "question": "How can I prevent XSS attacks?",
+    "reference_answer": "Use output encoding and Content Security Policy.",
+    "relevant_chunk_ids": [4],
+    "answerable": true,
+    "category": "security",
+    "difficulty": "medium"
+  },
+  {
+    "id": "Q005",
+    "question": "How can I reduce the impact of stolen access tokens and limit token reuse?",
+    "reference_answer": "Use short-lived access tokens and refresh token rotation.",
+    "relevant_chunk_ids": [5, 6],
+    "answerable": true,
+    "category": "security",
+    "difficulty": "hard"
+  },
+  {
+    "id": "Q006",
+    "question": "Does PostgreSQL support database transactions?",
+    "reference_answer": "Yes, PostgreSQL supports database transactions.",
+    "relevant_chunk_ids": [7],
+    "answerable": true,
+    "category": "database",
+    "difficulty": "easy"
+  },
+  {
+    "id": "Q007",
+    "question": "What is the company's annual marketing budget?",
+    "reference_answer": "There is not enough information in the knowledge base to answer this question.",
+    "relevant_chunk_ids": [],
+    "answerable": false,
+    "category": "out_of_scope",
+    "difficulty": "medium"
+  }
+]
