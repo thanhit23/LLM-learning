@@ -11,7 +11,6 @@ from app.config import (
 
 from app.hybrid_retrieval import hybrid_search
 from app.query_processing import rewrite_query
-from app.retrieval import retrieve_documents
 from app.reranking import rerank_documents
 from app.context_processing import deduplicate_documents
 from app.prompts import build_messages
