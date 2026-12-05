@@ -1,4 +1,3 @@
-
 from uuid import uuid4
 from contextlib import asynccontextmanager
 
@@ -9,6 +8,7 @@ from app.embedding import generate_embedding
 from app.advanced_rag import ask_advanced
 from app.rag import ask
 from app.ingestion import initialize_chunk_collection
+from agents.simple_agent import run_agent
 
 from app.database import (
     client,
@@ -34,6 +34,9 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan
 )
+
+class SimpleAgentRequest(BaseModel):
+    query: str = Field(min_length=1, max_length=4000)
 
 class AdvancedChatRequest(BaseModel):
 
@@ -72,11 +75,19 @@ class DocumentRequest(BaseModel):
     content: str = Field(min_length=1, max_length=16000)
     category: str = Field(min_length=1, max_length=25)
 
-
 class SearchRequest(BaseModel):
     query: str = Field(min_length=1)
     top_k: int = Field(default=5, ge=1, le=100)
     category: str | None = None
+
+@app.post("/simple-agent")
+def simple_agent(request: SimpleAgentRequest):
+
+    response = run_agent(
+        user_goal=request.query,
+    )
+
+    return response
 
 @app.post("/chat/advanced")
 def advanced_chat(request: AdvancedChatRequest):
